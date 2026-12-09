@@ -2,17 +2,15 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fportainer-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/portainer) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/portainer)](https://hub.docker.com/r/readystack/portainer) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/portainer) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fportainer-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/portainer) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/portainer)](https://hub.docker.com/r/readystack/portainer)
 
 # Portainer: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/portainer:2.45.4-CE-ubuntu24.04-r2`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/portainer:2.45.4-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [2.45.4-CE-ubuntu24.04-r2](https://github.com/readystack-dev/portainer/releases/tag/2.45.4-CE-ubuntu24.04-r2)
-- Image: [`docker.io/readystack/portainer:2.45.4-CE-ubuntu24.04-r2`](https://hub.docker.com/r/readystack/portainer/tags), manifest digest `sha256:0415d3aaf39bcd4cd6dd391b5ea99e02d1c8e6e5432c2c99cae624a52e38e2dd`
+- Release: [2.45.4-CE-ubuntu24.04-r3](https://github.com/readystack-dev/portainer/releases/tag/2.45.4-CE-ubuntu24.04-r3)
+- Image: [`docker.io/readystack/portainer:2.45.4-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/portainer/tags), manifest digest `sha256:e058b55e74fdccec2dc01ab9eb93b91e9a06baf382256080a339a83797eb72ce`
 - Product page: https://readystack.dev/products/portainer
-- Source and build recipe: https://readystack.dev/products/portainer/recipe
-- Build trail: https://readystack.dev/products/portainer/trail/2.45.4-CE-ubuntu24.04-r2
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=portainer
 
 ## The image
@@ -29,23 +27,11 @@ A typical use: A hobbyist runs many self-hosted apps on a home server and loses 
 
 From the upstream project's own description: https://github.com/portainer/portainer, https://docs.portainer.io/user/docker/containers.
 
-## This release
-
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-03 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
-  - Docker Scout counts 7 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
-- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
-- Runs as a non-root user (`portainer`).
-- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-03; the rebuilt image digest is the published one.
-- Base: Ubuntu 24.04.
-
-The current grade, measured again every day, is on https://readystack.dev/products/portainer.
-
 Portainer is distributed under its upstream licence (Zlib); the kit contains upstream's source under that licence, and each vendored component under its own.
 
 ## Download
 
-From the [2.45.4-CE-ubuntu24.04-r2 release](https://github.com/readystack-dev/portainer/releases/tag/2.45.4-CE-ubuntu24.04-r2): `ReadyStack-portainer-2.45.4-CE-ubuntu24.04-r2.tar.gz` (468.5 MB), SHA-256 `2ffe2e588376476c1a4660452f472ae04568053141fd82a09826e417be291eb4`.
+From the [2.45.4-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/portainer/releases/tag/2.45.4-CE-ubuntu24.04-r3): `ReadyStack-portainer-2.45.4-CE-ubuntu24.04-r3.tar.gz` (468.7 MB), SHA-256 `7bf42d7a4850b7c019a417461800e5a98a42000cf689866f7ef66cd0945482c7`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +43,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-portainer-2.45.4-CE-ubuntu24.04-r2.rebuild.json.sigstore ReadyStack-portainer-2.45.4-CE-ubuntu24.04-r2.rebuild.json
+  --bundle ReadyStack-portainer-2.45.4-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-portainer-2.45.4-CE-ubuntu24.04-r3.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-portainer-2.45.4-CE-ubuntu24.04-r2.tar.gz
-cd 2.45.4-CE-ubuntu24.04-r2
+tar -xpzf ReadyStack-portainer-2.45.4-CE-ubuntu24.04-r3.tar.gz
+cd 2.45.4-CE-ubuntu24.04-r3
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-portainer-2.45.4-CE-ubuntu24.04-r2.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-portainer-2.45.4-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 
