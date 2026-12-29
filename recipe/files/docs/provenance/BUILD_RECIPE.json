@@ -1,11 +1,11 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "portainer",
-  "image": "readystack/portainer:2.45.4-CE-ubuntu24.04-r3",
+  "image": "readystack/portainer:2.45.6-CE-ubuntu24.04-r1",
   "build_method": "source-rebuild-go",
   "source": {
     "repo": "https://github.com/portainer/portainer",
-    "ref": "2.45.4",
+    "ref": "2.45.6",
     "builder_image": "golang:1.26.12-bookworm",
     "go_module_root": "github.com/portainer/portainer",
     "go_version_required": "1.26.10",
@@ -40,11 +40,11 @@
         "sha256": "041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463"
       }
     },
-    "source_date_epoch": 1796848633,
-    "source_date_epoch_provenance": "the time release 2.45.4-CE-ubuntu24.04-r3 was cut (2026-12-09T20:37:13Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 505380c8eecf, dated 2026-11-18T20:12:55Z (source.commit_epoch).",
-    "commit": "505380c8eecff08cf513c457494bde91634db9ff",
+    "source_date_epoch": 1798252991,
+    "source_date_epoch_provenance": "the time release 2.45.6-CE-ubuntu24.04-r1 was cut (2026-12-26T02:43:11Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1036679ff41d, dated 2026-12-17T02:10:06Z (source.commit_epoch).",
+    "commit": "1036679ff41d5899c7ea7bbb86ec2c2fbbb901a9",
     "source_date_epoch_basis": "release-cut",
-    "commit_epoch": 1795032775
+    "commit_epoch": 1797473406
   },
   "binaries_from_source": [
     {

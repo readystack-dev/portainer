@@ -22,7 +22,7 @@
     }
   ],
   "build_method": "source-rebuild-go",
-  "chain_id": 1573,
+  "chain_id": 1790,
   "dep_bumps": [
     {
       "module": "golang.org/x/crypto",
@@ -58,6 +58,11 @@
       "module": "github.com/klauspost/compress",
       "to": "v1.20.2",
       "why": "GO-2026-6865: github.com/klauspost/compress v1.18.7 -> v1.20.2 (scripts/cve-floor.py)"
+    },
+    {
+      "module": "github.com/go-openapi/swag/yamlutils",
+      "to": "v0.27.1",
+      "why": "GHSA-hwp8-w8pv-xq8f: github.com/go-openapi/swag/yamlutils v0.25.5 -> 0.27.1"
     }
   ],
   "expected_residuals": [],
@@ -73,7 +78,7 @@
       "role": "offline_builder"
     },
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -116,17 +121,17 @@
       "GOWORK": "off"
     },
     "builder_image": "golang:1.26.12-bookworm",
-    "commit": "505380c8eecff08cf513c457494bde91634db9ff",
-    "commit_epoch": 1795032775,
+    "commit": "1036679ff41d5899c7ea7bbb86ec2c2fbbb901a9",
+    "commit_epoch": 1797473406,
     "git_sha": "90a3374c",
     "go_module_root": "github.com/portainer/portainer",
     "go_version_required": "1.26.10",
     "multi_module": false,
-    "ref": "2.45.4",
+    "ref": "2.45.6",
     "repo": "https://github.com/portainer/portainer",
-    "source_date_epoch": 1796848633,
+    "source_date_epoch": 1798252991,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release 2.45.4-CE-ubuntu24.04-r3 was cut (2026-12-09T20:37:13Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 505380c8eecf, dated 2026-11-18T20:12:55Z (source.commit_epoch).",
+    "source_date_epoch_provenance": "the time release 2.45.6-CE-ubuntu24.04-r1 was cut (2026-12-26T02:43:11Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 1036679ff41d, dated 2026-12-17T02:10:06Z (source.commit_epoch).",
     "vendor_build": {
       "cmds": [
         "export COREPACK_ENABLE_DOWNLOAD_PROMPT=0 NODE_OPTIONS=--max-old-space-size=6144 NODE_ENV=production",
@@ -146,5 +151,5 @@
       ]
     }
   },
-  "version": "2.45.4"
+  "version": "2.45.6"
 }

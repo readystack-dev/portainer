@@ -3,7 +3,7 @@
 FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build_portainer
 WORKDIR /src
 COPY vendored/portainer-src/ .
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796848633
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOWORK=off GOFLAGS="-mod=vendor -buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798252991
 RUN go build -trimpath -ldflags='-s -w' -o /portainer ./api/cmd/portainer && /portainer --version && \
     { readelf -lW /portainer | sed -n 's/.*Requesting program interpreter: \(.*\)]$/\1/p'; readelf -dW /portainer | sed -n 's/.*Shared library: \[\(.*\)\]$/\1/p'; } > /portainer.needs
 # rs-probe: the HEALTHCHECK helper (standard library only, from the kit's rs-probe.go)
@@ -11,11 +11,11 @@ FROM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f1
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796848633
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1798252991
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
-FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796848633
+FROM ubuntu:24.04@sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb AS rootfs
+ARG SOURCE_DATE_EPOCH=1798252991
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'portainer:x:999:999::/data:/bin/sh\n' >> /rootfs/etc/passwd && printf 'portainer:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/data && chown -R 999:999 /rootfs/data
@@ -37,11 +37,11 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796848633
+ARG SOURCE_DATE_EPOCH=1798252991
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 LABEL org.opencontainers.image.title="Portainer"
-LABEL org.opencontainers.image.version="2.45.4-CE-ubuntu24.04-r3"
+LABEL org.opencontainers.image.version="2.45.6-CE-ubuntu24.04-r1"
 LABEL org.opencontainers.image.licenses="Zlib"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/portainer"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
@@ -49,7 +49,7 @@ LABEL org.opencontainers.image.description="Portainer Community Edition - contai
 LABEL readystack.product="portainer"
 LABEL readystack.edition="CE"
 LABEL readystack.build_method="source-rebuild-go"
-LABEL org.opencontainers.image.revision="505380c8eecff08cf513c457494bde91634db9ff"
+LABEL org.opencontainers.image.revision="1036679ff41d5899c7ea7bbb86ec2c2fbbb901a9"
 LABEL readystack.upstream.source="https://github.com/portainer/portainer"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/portainer"
 LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/portainer#readme"
